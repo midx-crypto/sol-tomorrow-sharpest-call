@@ -25,6 +25,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const CALL =
   "SOL closes tomorrow at $69–$71: the quantum-scare flush to $62.35 liquidated $2.8B of longs and cleared weak hands, dip buyers reclaimed $66 while BTC steadied above $50,000, so relief momentum carries SOL toward its $70.87 high. A close below $64.45 breaks the bounce and invalidates the call.";
 
+// The gate only accepts 1-300 characters: fail loudly instead of writing
+// an invalid entry.
+if (CALL.length < 1 || CALL.length > 300) {
+  throw new Error(`Call must be 1-300 characters, got ${CALL.length}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", CALL + "\n", "utf8");
 console.log(`Wrote ${CALL.length} characters to /output/entry.txt`);
